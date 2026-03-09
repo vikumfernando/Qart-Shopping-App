@@ -1,0 +1,25 @@
+# Android generated
+.gradle/
+local.properties
+*.iml
+
+# Firebase
+google-services.json
+
+# Signing
+key.properties
+*.jks
+*.keystore
+
+# Build outputs
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+
+# macOS
+.DS_Store
