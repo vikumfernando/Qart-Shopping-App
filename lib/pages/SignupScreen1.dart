@@ -1,12 +1,11 @@
 import 'dart:io';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:qart_app/pages/SigninScreen.dart';
 
 //Services
-import 'package:qart_app/services/AuthService.dart';
 import 'package:qart_app/services/ImageService.dart';
 
 //Widgets
@@ -28,7 +27,6 @@ class _SignUpScreenState1 extends State<SignupScreen1> {
   static const Color _errorBorderColor = Color(0xFFE53935);
   static const Color _successBorderColor = Color(0xFF2E7D32);
 
-  AuthService _authService = AuthService();
   ImageService _imageService = ImageService();
 
   //Controllers
@@ -43,7 +41,6 @@ class _SignUpScreenState1 extends State<SignupScreen1> {
   //Color variables
   Color _passwordBorderColor = _defaultBorderColor;
   Color _reEnterPasswordBorderColor = _defaultBorderColor;
-
   File? _selectedImage;
 
   @override
@@ -157,51 +154,6 @@ class _SignUpScreenState1 extends State<SignupScreen1> {
     }
   }
 
-  //Registering part (Should move to the 2nd page)
-  Future<void> registerUser() async {
-    try {
-      final user = await _authService.signup(
-        fName: 'Test',
-        lName: 'User',
-        address: '123 Main St',
-        email: 'test2@gmail.com',
-        password: 'password123',
-        phone: '1234567890',
-        profilePicture: _selectedImage,
-      );
-      if (user != null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('User registered successfully!')),
-        );
-      } else {
-        _showToast("Registration failed. Please try again.");
-      }
-    } on FirebaseAuthException catch (e) {
-      String errorMessage;
-      switch (e.code) {
-        case 'invalid-email':
-          errorMessage = "The email address is badly formatted.";
-          _showToast(errorMessage);
-          break;
-        case 'email-already-in-use':
-          errorMessage = "This email is already in use. Try signing in.";
-          _showToast(errorMessage);
-          break;
-        case 'weak-password':
-          errorMessage = "Password is too weak. Use at least 6 characters.";
-          _showToast(errorMessage);
-          break;
-        default:
-          errorMessage = "All fields are required and must be valid.";
-          _showToast(errorMessage);
-      }
-      print("Firebase Authentication Error: ${e.code} - ${e.message}");
-    } catch (e) {
-      print("Unknown error occured: $e");
-      _showToast("An unknown error occurred. Please try again.");
-    }
-  }
-
   @override
   void dispose() {
     _firstNameController.dispose();
@@ -312,7 +264,7 @@ class _SignUpScreenState1 extends State<SignupScreen1> {
                           ),
                         ),
 
-                        SizedBox(width: 10),
+                        SizedBox(width: 5),
                         //Second Button
                         Expanded(
                           child: ElevatedButton(
@@ -325,7 +277,14 @@ class _SignUpScreenState1 extends State<SignupScreen1> {
                                 borderRadius: BorderRadius.circular(40),
                               ),
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => Signinscreen(),
+                                ),
+                              );
+                            },
                             child: Text(
                               'Log In',
                               style: GoogleFonts.poppins(
