@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:qart_app/models/TempUserModel.dart';
+import 'package:qart_app/pages/SigninScreen.dart';
 import 'package:qart_app/services/AuthService.dart';
 import 'package:qart_app/services/LocationService.dart';
 
@@ -101,6 +102,11 @@ class _SignUpScreenState2 extends State<SignupScreen2> {
       if (user != null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('User registered successfully!')),
+        );
+
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => Signinscreen()),
         );
       } else {
         _showToast("Registration failed. Please try again.");
@@ -236,7 +242,13 @@ class _SignUpScreenState2 extends State<SignupScreen2> {
                       ),
                     ),
                     onPressed: currentLocationData,
-                    child: Text("Get Location"),
+                    child: Text(
+                      "Get Location",
+                      style: GoogleFonts.poppins(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                 ],
               ),

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:qart_app/models/UserModel.dart';
 import 'package:qart_app/services/ImageService.dart';
 
@@ -49,6 +50,49 @@ class AuthService {
     } catch (e) {
       print('Registration error: $e');
       rethrow;
+    }
+  }
+
+  //Signin User
+  Future<Object> signIn({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password);
+
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      return e.code;
+    } catch (e) {
+      print("Error while signing in $e");
+      rethrow;
+    }
+  }
+
+  //Google signin
+  Future<UserCredential?> signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? user = await GoogleSignIn().signIn();
+
+      if (user == null) {
+        return null;
+      }
+
+      final GoogleSignInAuthentication googleAuth = await user.authentication;
+
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+
+      print("Google Sign-In successful, credential");
+
+      return await FirebaseAuth.instance.signInWithCredential(credential);
+    } catch (error) {
+      print(error);
+      return null;
     }
   }
 }
